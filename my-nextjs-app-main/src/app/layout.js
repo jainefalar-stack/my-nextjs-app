@@ -1,18 +1,18 @@
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Nav from "./components/Nav";
+
+const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata = {
-  title: "Jaine Falar",
-  description: "Jaine Falar's first Next.js project.",
+  title: "Jaine Falar | Personal Website",
+  description: "A little corner of the web by Jaine Falar.",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body>
-        <Nav />
-        {children}
-      </body>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+      <body>{children}</body>
     </html>
   );
 }
