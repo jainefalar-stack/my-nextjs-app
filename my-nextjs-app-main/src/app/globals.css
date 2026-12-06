@@ -1,0 +1,317 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #1d1233;
+  --pink: #ff5fa8;
+  --blue: #4f9dff;
+  --purple: #a855f7;
+  --butter: #ffe27a;
+  --night: #140d22;
+  --lilac: #d9ccff;
+
+  --font: "Arial Rounded MT Bold", "Trebuchet MS", "Segoe UI", system-ui,
+    sans-serif;
+  --border: 3px solid var(--ink);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* ---------- Navigation ---------- */
+
+.nav {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem clamp(1rem, 4vw, 2.5rem);
+}
+
+.nav-logo {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: var(--border);
+  border-radius: 50%;
+  background: var(--butter);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-size: 1rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-link {
+  display: block;
+  padding: 0.4rem 0.9rem;
+  border: 3px solid transparent;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.nav-link:hover {
+  border-color: var(--ink);
+}
+
+.nav-link.is-active {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* Contact page is dark, so the nav needs light text there */
+body:has(.page-contact) .nav-logo {
+  box-shadow: 3px 3px 0 var(--butter);
+  border-color: var(--butter);
+}
+body:has(.page-contact) .nav-link {
+  color: #fff;
+}
+body:has(.page-contact) .nav-link:hover {
+  border-color: #fff;
+}
+body:has(.page-contact) .nav-link.is-active {
+  background: var(--butter);
+  color: var(--ink);
+}
+
+/* ---------- Page shells ---------- */
+
+.page {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 6rem 1.25rem 3rem;
+}
+
+.page-home {
+  background: var(--pink);
+}
+.page-about {
+  background: var(--blue);
+}
+.page-contact {
+  background: var(--night);
+  color: #fff;
+}
+
+/* ---------- Buttons ---------- */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  justify-content: center;
+  margin-top: 1.75rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.6rem;
+  border: var(--border);
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 var(--ink);
+  font: inherit;
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.btn-purple {
+  background: var(--purple);
+  color: #fff;
+}
+.btn-butter {
+  background: var(--butter);
+}
+.btn-ghost {
+  background: transparent;
+  color: #fff;
+  border-color: #fff;
+  box-shadow: 4px 4px 0 #fff;
+}
+.btn-ghost:hover {
+  box-shadow: 2px 2px 0 #fff;
+}
+.btn-ghost:active {
+  box-shadow: 0 0 0 #fff;
+}
+
+/* On the dark page the hard shadow needs to be light to show up */
+.page-contact .btn-butter {
+  box-shadow: 4px 4px 0 #fff;
+}
+.page-contact .btn-butter:hover {
+  box-shadow: 2px 2px 0 #fff;
+}
+.page-contact .btn-butter:active {
+  box-shadow: 0 0 0 #fff;
+}
+
+/* ---------- Home ---------- */
+
+.hero {
+  text-align: center;
+  max-width: 40rem;
+}
+
+.hero-hello {
+  margin: 0 0 0.25rem;
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+}
+
+.hero-name {
+  margin: 0;
+  font-size: clamp(4rem, 17vw, 9rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  color: #fff;
+  /* hard outline-shadow gives the white text its edge on pink */
+  text-shadow: 5px 5px 0 var(--ink);
+  -webkit-text-stroke: 2px var(--ink);
+  paint-order: stroke fill;
+}
+
+.sticker {
+  display: inline-block;
+  margin: 2rem 0 1.25rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--butter);
+  border: var(--border);
+  border-radius: 14px;
+  box-shadow: 5px 5px 0 var(--ink);
+  transform: rotate(-2deg);
+  font-size: clamp(1rem, 2.6vw, 1.2rem);
+}
+
+.hero-line {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  letter-spacing: -0.01em;
+}
+
+.hero-note {
+  margin: 0.4rem 0 0;
+}
+
+/* ---------- Cards (About + Contact) ---------- */
+
+.card {
+  width: min(100%, 26rem);
+  padding: 1.75rem 1.5rem 2rem;
+  border: var(--border);
+  text-align: center;
+}
+
+.card-title {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 6vw, 2.75rem);
+  letter-spacing: -0.02em;
+}
+
+.card-text {
+  margin: 0 auto;
+  max-width: 34ch;
+}
+
+.card-about {
+  background: var(--butter);
+  border-radius: 22px;
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.card-about .btn {
+  margin-top: 1.5rem;
+}
+
+.photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin: 0 0 1.25rem;
+  border: var(--border);
+  border-radius: 999px;
+  background: url("https://media.newyorker.com/photos/5dfab39dde5fcf00086aec77/master/pass/Lane-Cats.jpg") center / cover no-repeat, var(--lilac);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.card-contact {
+  background: var(--lilac);
+  color: var(--ink);
+  border-color: #fff;
+  border-radius: 22px;
+  box-shadow: 8px 8px 0 var(--butter);
+}
+
+.email {
+  margin: 1rem 0 0;
+  padding: 0.6rem 1rem;
+  background: #fff;
+  border: var(--border);
+  border-radius: 12px;
+  font-size: clamp(0.95rem, 3.6vw, 1.1rem);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 480px) {
+  .nav-link {
+    padding: 0.35rem 0.65rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn,
+  .nav-link {
+    transition: none;
+  }
+}
